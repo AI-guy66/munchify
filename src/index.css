@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-cursive: "Dancing Script", cursive;
+  --color-munchify-red: #E4002B;
+  --color-munchify-red-dark: #C20024;
+  --color-munchify-ink: #202124;
+  --color-munchify-surface: #F8F7F5;
+  --color-munchify-border: #E6E3DD;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    color: #202124;
+    background-color: #FFFFFF;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.font-cursive {
+  font-family: var(--font-cursive);
+}
+
+.munchify-doodle-bg {
+  background-color: #f79d4b;
+  background-image: url("/assets/aistudio/download__3__283833cc.jpg");
+  background-repeat: repeat;
+  background-size: 260px auto;
+  background-position: top center;
+}
+
+@media (min-width: 640px) {
+  .munchify-doodle-bg {
+    background-size: 360px auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .munchify-doodle-bg {
+    background-size: 440px auto;
+  }
+}
+
+.btn-animate {
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.btn-animate:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn-animate:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translateX(-160%) skewX(-20deg);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(280%) skewX(-20deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Munchify",
+  "description": "Order crispy fried chicken buckets, hand-breaded tenders, toasted brioche sandwiches, and warm buttermilk biscuits from Munchify.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
